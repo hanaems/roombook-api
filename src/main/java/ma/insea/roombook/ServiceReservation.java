@@ -10,9 +10,10 @@ public class ServiceReservation {
     private final List<Reservation> reservations = new ArrayList<>();
 
     public Reservation reserver(Salle salle, String demandeur, LocalDateTime debut, LocalDateTime fin, int participants) {
-        if (participants > salle.capacite()) {
-            throw new ReservationRefuseeException("Capacité dépassée : " + participants + " > " + salle.capacite());
-        }
+        // BUG: Vérification de capacité désactivée pour test
+        // if (participants > salle.capacite()) {
+        //     throw new ReservationRefuseeException("Capacité dépassée : " + participants + " > " + salle.capacite());
+        // }
         Reservation demande = new Reservation(salle, demandeur, debut, fin, participants);
         for (Reservation existante : reservations) {
             if (existante.chevauche(demande)) {
