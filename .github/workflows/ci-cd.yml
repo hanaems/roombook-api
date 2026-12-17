@@ -66,6 +66,9 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     if: github.ref == 'refs/heads/main'
+    environment:
+      name: recette
+      url: https://github.com/hmirinsalma/-roombook-api
     
     steps:
       - name: Téléchargement de l'artefact
@@ -79,8 +82,13 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       
-      - name: Vérification du JAR
+      - name: Lancer l'application (simulation)
         run: |
-          echo "✅ Artefact téléchargé avec succès"
+          echo "🚀 Déploiement sur l'environnement RECETTE"
+          echo "✅ Artefact téléchargé :"
           ls -lh *.jar
-          echo "✅ Application RoomBook prête pour le déploiement"
+          echo ""
+          echo "📦 Lancement de l'application RoomBook..."
+          java -jar roombook-api-*.jar
+          echo ""
+          echo "✅ Application RoomBook déployée avec succès sur RECETTE"
