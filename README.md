@@ -112,3 +112,8 @@ Voir les workflows : [Actions](https://github.com/hmirinsalma/-roombook-api/acti
 ---
 
 **⭐ N'hésitez pas à donner une étoile si ce projet vous a aidé !**
+
+## ?? Test Pull Request
+
+Ceci est un test de Pull Request pour v�rifier que les tests automatiques se lancent.
+
