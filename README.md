@@ -113,7 +113,11 @@ Voir les workflows : [Actions](https://github.com/hmirinsalma/-roombook-api/acti
 
 **⭐ N'hésitez pas à donner une étoile si ce projet vous a aidé !**
 
-## ?? Test Pull Request
+## 🎯 Exercice 11 - Cache Maven
 
-Ceci est un test de Pull Request pour v�rifier que les tests automatiques se lancent.
+Ce commit teste l'efficacité du **cache Maven** dans le pipeline CI/CD.
+- Premier build : télécharge toutes les dépendances (~30-60s)
+- Builds suivants : utilise le cache (~10-20s)
+
+**Gain de temps attendu : 50-70%**
 
