@@ -39,6 +39,20 @@ jobs:
       - name: Compilation et tests avec Maven
         run: ./mvnw -B -ntp clean verify
       
+      - name: Résumé des tests
+        if: always()
+        run: |
+          echo "## Résultats des tests" >> "$GITHUB_STEP_SUMMARY"
+          grep -h "Tests run" target/surefire-reports/*.txt >> "$GITHUB_STEP_SUMMARY" || echo "Aucun rapport de test trouvé" >> "$GITHUB_STEP_SUMMARY"
+      
+      - name: Conserver les rapports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-tests
+          path: target/surefire-reports/
+          retention-days: 30
+      
       - name: Publier la couverture JaCoCo
         uses: codecov/codecov-action@v4
         with:
