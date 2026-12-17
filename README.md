@@ -121,3 +121,11 @@ Ce commit teste l'efficacité du **cache Maven** dans le pipeline CI/CD.
 
 **Gain de temps attendu : 50-70%**
 
+## 🚀 Exercice 12 - Déploiement avec Approbation
+
+Le pipeline CI/CD est découpé en 2 stages :
+- **Build** : Compilation et tests (toujours exécuté)
+- **Deploy** : Déploiement sur environnement recette (uniquement sur `main` avec approbation manuelle)
+
+L'environnement **recette** requiert une approbation avant déploiement.
+
