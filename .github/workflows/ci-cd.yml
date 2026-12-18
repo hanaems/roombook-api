@@ -75,6 +75,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+          cache: maven
       
       - name: Cache du dépôt Maven
         uses: actions/cache@v4
@@ -91,6 +92,7 @@ jobs:
         run: ./mvnw -B -ntp clean verify
       
       - name: Couverture dans le résumé
+        shell: bash
         run: |
           COUV=$(awk -F, 'NR>1 {m+=$8; c+=$9} END {printf "%.1f", 100*c/(m+c)}' target/site/jacoco/jacoco.csv)
           echo "### Couverture des lignes : ${COUV} %" >> "$GITHUB_STEP_SUMMARY"
@@ -116,7 +118,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     environment:
       name: recette
-      url: https://github.com/hmirinsalma/-roombook-api
+      url: https://github.com/hanaems/roombook-api
     
     steps:
       - name: Téléchargement de l'artefact
@@ -157,14 +159,14 @@ jobs:
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       
       - name: Extract metadata (tags, labels)
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ secrets.DOCKERHUB_USERNAME }}/roombook-api
+          images: ${{ vars.DOCKERHUB_USERNAME }}/roombook-api
           tags: |
             type=raw,value=latest
             type=sha,prefix={{branch}}-
@@ -176,5 +178,5 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/roombook-api:buildcache
-          cache-to: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/roombook-api:buildcache,mode=max
+          cache-from: type=registry,ref=${{ vars.DOCKERHUB_USERNAME }}/roombook-api:buildcache
+          cache-to: type=registry,ref=${{ vars.DOCKERHUB_USERNAME }}/roombook-api:buildcache,mode=max
