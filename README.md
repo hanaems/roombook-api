@@ -1,6 +1,6 @@
 # 🏫 RoomBook API
 
-[![CI/CD Pipeline](https://github.com/hmirinsalma/-roombook-api/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/hmirinsalma/-roombook-api/actions)
+[![CI/CD Pipeline](https://github.com/hanaems/roombook-api/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/hanaems/roombook-api/actions)
 [![Java](https://img.shields.io/badge/Java-17+-orange.svg)](https://www.oracle.com/java/)
 [![Maven](https://img.shields.io/badge/Maven-3.9+-blue.svg)](https://maven.apache.org/)
 
@@ -25,7 +25,7 @@ RoomBook API est une application Java qui gère les réservations de salles de l
 
 ```bash
 # 1. Cloner le dépôt
-git clone https://github.com/hmirinsalma/-roombook-api.git
+git clone https://github.com/hanaems/roombook-api.git
 cd roombook-api
 
 # 2. Compiler et tester
@@ -88,7 +88,7 @@ Le pipeline GitHub Actions s'exécute automatiquement sur :
 1. **Build & Tests** : Compilation + tests JUnit + couverture JaCoCo
 2. **Deploy** : Déploiement conditionnel (uniquement sur `main`)
 
-Voir les workflows : [Actions](https://github.com/hmirinsalma/-roombook-api/actions)
+Voir les workflows : [Actions](https://github.com/hanaems/roombook-api/actions)
 
 ## 📚 Commandes Maven Utiles
 
@@ -107,7 +107,7 @@ Voir les workflows : [Actions](https://github.com/hmirinsalma/-roombook-api/acti
 
 ## 👥 Auteur
 
-**Hmirine Salma** - Projet TP DevOps - Pipeline CI/CD
+**Hanaems** - Projet TP DevOps - Pipeline CI/CD
 
 ---
 
@@ -120,4 +120,12 @@ Ce commit teste l'efficacité du **cache Maven** dans le pipeline CI/CD.
 - Builds suivants : utilise le cache (~10-20s)
 
 **Gain de temps attendu : 50-70%**
+
+## 🚀 Exercice 12 - Déploiement avec Approbation
+
+Le pipeline CI/CD est découpé en 2 stages :
+- **Build** : Compilation et tests (toujours exécuté)
+- **Deploy** : Déploiement sur environnement recette (uniquement sur `main` avec approbation manuelle)
+
+L'environnement **recette** requiert une approbation avant déploiement.
 

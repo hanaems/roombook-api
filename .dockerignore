@@ -1,2 +1,9 @@
+# Exclure les fichiers inutiles pour le build Docker
 target/
 .git/
+.github/
+*.md
+.gitignore
+.mvn/
+mvnw
+mvnw.cmd
